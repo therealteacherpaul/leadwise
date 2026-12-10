@@ -15,3 +15,10 @@
 Houve um timeout de comunicação ao reabrir a tela depois de salvar. O registro foi gravado e as verificações de retorno aberto e concluído passaram na repetição sem alerta.
 
 **Fora desta validação:** isolamento entre duas contas autorizadas com o mesmo papel, carga, concorrência e acessibilidade completa. Não houve publicação em Production ou envio ao AVA.
+
+## Revisão da interface
+
+- Lead sem mudanças: a tabela vazia é substituída pela mensagem “No stage changes yet.”; a situação do retorno continua visível.
+- Lead com mudanças: o evento continua na tabela e o retorno concluído continua visível.
+- Novo lead: histórico e retorno não são exibidos antes do cadastro.
+- Em viewport de 390 × 844 CSS px, cadastro e detalhe não tiveram rolagem horizontal. Histórico e retorno ficaram abaixo do formulário, dentro da largura da tela.
