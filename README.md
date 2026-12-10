@@ -9,7 +9,7 @@ Transformar o acompanhamento manual de oportunidades comerciais em um fluxo cent
 ## Escopo inicial
 
 - Cadastro e acompanhamento de leads;
-- Classificação e pontuação assistidas por IA;
+- Classificação e pontuação automatizadas;
 - Recomendação da próxima ação comercial;
 - Workflow de acompanhamento;
 - Funil visual e dashboard gerencial;
@@ -18,7 +18,10 @@ Transformar o acompanhamento manual de oportunidades comerciais em um fluxo cent
 
 ## Estado do projeto
 
-Planejamento iniciado. A implementação no Figma e no OutSystems será feita após a consolidação do plano técnico.
+Protótipo implementado e validado em Development no OutSystems Developer Cloud, com dados fictícios. A pontuação usa regras determinísticas, não IA generativa.
+
+- [Diário de implementação](docs/implementacao-development-2026-12-10.md)
+- [Testes executados e limites da validação](docs/validacao-development-2026-12-10.md)
 
 ## Estrutura
 
