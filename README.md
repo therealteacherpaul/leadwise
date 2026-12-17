@@ -1,63 +1,80 @@
 # LeadWise
 
-![Marca LeadWise](docs/entrega/assets/marca.png)
+CRM de leads para equipes comerciais pequenas, desenvolvido no **OutSystems Developer Cloud**.
 
-**Um CRM de leads para equipes comerciais pequenas, feito no OutSystems Developer Cloud.**
+[**Assistir ao pitch**](https://youtu.be/mlYLVOrMlsk) · [Abrir o app em Development](https://personal-n9yatalq-dev.outsystems.app/LeadWise/) · [Ver o protótipo no Figma](https://www.figma.com/design/QgE33lLz2WgQW7njvvqQ2W)
 
-Quando os contatos chegam por canais diferentes, é fácil perder a noção de quem já recebeu resposta e de quem precisa de retorno. No LeadWise, a equipe pode cadastrar ou importar contatos, priorizar o atendimento e acompanhar cada lead até a próxima ação.
+> O app requer uma conta autorizada em Development. O vídeo e as capturas abaixo mostram a demonstração com dados fictícios.
 
-[Abrir o app em Development](https://personal-n9yatalq-dev.outsystems.app/LeadWise/) · [Protótipo no Figma](https://www.figma.com/design/QgE33lLz2WgQW7njvvqQ2W) · [Mapa da entrega](https://drive.google.com/file/d/1QdX2CXlt0OI9n02DJVQTJAzPQxdwqwiy/view) · [Canvas e modelagem](https://drive.google.com/file/d/1_CpvKKeVSfvca3kZbwf6yptDE-jJchpt/view) · [Histórico no GitHub](https://github.com/therealteacherpaul/leadwise/commits/docs/leadwise-development-2026-12-10/)
+## O que o LeadWise resolve
 
-O app requer uma conta autorizada em Development. As imagens abaixo mostram o planejamento e o aplicativo rodando com dados fictícios.
+Contatos chegam por formulário, mensagem e indicação. Quando parte fica na planilha e parte fica na conversa, é fácil perder o próximo retorno. Fiz o LeadWise para juntar cadastro, prioridade e acompanhamento num só lugar.
+
+| Recurso | O que dá para fazer |
+| --- | --- |
+| Painel | Ver o gráfico do funil e a lista de leads com etapa e prioridade. |
+| Cadastro e qualificação | Cadastrar um contato e calcular sua prioridade por adequação, interesse e urgência. |
+| Kanban | Mover um cartão com o mouse ou pelas setas, respeitando as transições permitidas. |
+| Histórico e tarefas | Conferir a mudança de etapa e a tarefa de retorno na ficha do lead. |
+| Importação CSV | Pré-visualizar o arquivo e importar só os registros válidos e não duplicados. |
+
+## Como testar
+
+### 1. Cadastre um lead
+
+Em **Leads → Add Lead**, informe o nome e pelo menos um meio de contato: e-mail ou telefone. A nota usa três critérios de 0 a 5:
+
+```text
+Pontuação = 8 × adequação + 7 × interesse + 5 × urgência
+```
+
+Alta: 70–100 · Média: 40–69 · Baixa: 0–39. No pitch, João Ribeiro recebe **83 pontos** com notas 5, 4 e 3.
+
+![Painel do OutSystems com tabela de leads e gráfico do funil](docs/entrega/assets/odc-painel.png)
+
+### 2. Mova o cartão no Kanban
+
+Em **Leads → Board view**, arraste João de **New** para **Qualified** pela alça do cartão ou use a seta. Recarregue a tela e abra a ficha: a nova etapa deve continuar salva, com um registro no histórico e a tarefa de retorno aberta. **Won** e **Lost** encerram a tarefa aberta.
+
+![Kanban no OutSystems com João Ribeiro na etapa New](docs/entrega/assets/odc-kanban.png)
+
+![Ficha do lead após a mudança, com histórico e tarefa de retorno aberta](docs/entrega/assets/odc-historico.png)
+
+### 3. Importe um CSV
+
+1. Use o [CSV de exemplo](docs/entrega/exemplos/leadwise-demo.csv) ou exporte sua planilha do Google Sheets em **Arquivo → Fazer download → Valores separados por vírgulas (.csv)**.
+2. Abra **Leads → Import CSV**, selecione o arquivo e leia a prévia.
+3. Clique em **Import valid rows** para cadastrar os registros válidos na etapa **New**.
+
+```csv
+name,email,phone,source,fit,interest,urgency
+```
+
+Use UTF-8, vírgula ou ponto e vírgula, até 50 linhas de dados e 128 KiB. As três notas são opcionais e, quando preenchidas, devem ser inteiros entre 0 e 5. No exemplo, Maria Oliveira e José Santos passam; uma segunda linha da Maria é duplicada e Ana Costa é recusada por ter nota 7. A importação é pontual: editar a planilha depois não atualiza o LeadWise.
+
+![Prévia do importador com dois registros válidos, um duplicado e um inválido](docs/entrega/assets/odc-csv.png)
 
 ## Do Figma ao OutSystems
 
-Desenhei no Figma as duas telas que ajudavam a explicar o projeto: o painel para enxergar o funil e a ficha para acompanhar um contato. Os indicadores, números e nomes nas imagens do Figma são ilustrativos. Os prints identificados como OutSystems mostram o que foi implementado.
+No Figma, desenhei o painel do funil e a ficha individual. Na implementação, separei o cadastro do lead do histórico de etapas e das tarefas de retorno. Assim, a ficha mostra tanto o estado atual como o que aconteceu antes. Os dados das duas imagens abaixo são ilustrativos.
 
-![Protótipo original do painel no Figma](docs/entrega/assets/figma-painel.png)
+![Protótipo do painel de leads no Figma](docs/entrega/assets/figma-painel.png)
 
-![Protótipo original da ficha do lead no Figma](docs/entrega/assets/figma-ficha.png)
+![Protótipo da ficha individual do lead no Figma](docs/entrega/assets/figma-ficha.png)
 
-O Canvas separa a interface (painel, lista, ficha e quadro), as regras (qualificação, etapas e tarefas) e a base de dados e autenticação. No OutSystems, essas partes funcionam dentro do mesmo app. O cadastro do lead fica separado do histórico e da tarefa de retorno.
+## Documentação do projeto
 
-## Como demonstrar
+- [Planejamento](docs/01-planejamento.md)
+- [Arquitetura Canvas inicial](docs/02-arquitetura-canvas.md)
+- [Mapa da entrega e evidências](docs/entrega-academica-development-rev17.md)
 
-### 1. Painel e cadastro
+## Validação em Development
 
-O painel mostra o total de leads, a prioridade de cada um e o gráfico por etapa. Em **Leads → Add Lead**, cadastre um contato. Nome e pelo menos um meio de contato (e-mail ou telefone) são obrigatórios.
+- **Kanban:** arraste com mouse e avanço por seta via teclado; mudança salva após recarregar e registrada uma vez no histórico. Arraste por toque não foi testado.
+- **CSV:** somente as linhas válidas e não duplicadas foram gravadas.
+- **Acesso:** duas contas viram apenas seus próprios leads na lista, no Kanban e no painel. O link direto de um lead de outra conta abriu um formulário vazio, sem mostrar os dados; não foi testada uma tentativa de salvar nesse cenário.
 
-A nota soma **8 × adequação + 7 × interesse + 5 × urgência**. Cada critério vai de 0 a 5. A pontuação de 83 do João Ribeiro veio de 5, 4 e 3. A prioridade é alta a partir de 70, média entre 40 e 69, baixa abaixo de 40.
+---
 
-![Painel real do OutSystems com a tabela e o gráfico](docs/entrega/assets/odc-painel.png)
-
-### 2. Kanban, histórico e retorno
-
-Em **Leads → Board view**, arraste o cartão pela alça ou use as setas do cartão. As colunas do quadro são **New**, **Qualified**, **Contacted**, **Proposal**, **Won** e **Lost**; a interface bloqueia movimentos fora das transições permitidas.
-
-![João Ribeiro na coluna New do Kanban nativo, antes do arraste](docs/entrega/assets/odc-kanban.png)
-
-Na demonstração, o João passa de **New** para **Qualified**. Ao abrir a ficha, é possível conferir a nova etapa, o evento no histórico e a tarefa aberta. **Won** ou **Lost** encerram a tarefa de retorno existente.
-
-![Ficha real do João com a transição registrada e o retorno aberto](docs/entrega/assets/odc-historico.png)
-
-### 3. Importação CSV
-
-1. Baixe o [CSV de exemplo](docs/entrega/exemplos/leadwise-demo.csv). No Google Sheets, use **Arquivo → Fazer download → Valores separados por vírgulas (.csv)**.
-2. Use UTF-8, vírgula ou ponto e vírgula, até 50 linhas de dados e 128 KiB. A primeira linha deve ser: `name,email,phone,source,fit,interest,urgency`. As três notas são opcionais e, quando preenchidas, devem ser inteiros de 0 a 5.
-3. Em **Leads → Import CSV**, escolha o arquivo. Na prévia, confira os válidos, inválidos e duplicados. **Import valid rows** grava só os válidos na etapa **New**.
-
-No exemplo, Maria Oliveira e José Santos entram; o segundo registro da Maria repete o e-mail, e Ana Costa tem nota 7. Para repetir na mesma conta, troque os e-mails fictícios mantendo o e-mail da linha duplicada igual ao da primeira Maria. Editar a planilha depois não atualiza o app.
-
-![Prévia real do CSV: duas linhas prontas, uma duplicada e uma inválida](docs/entrega/assets/odc-csv.png)
-
-## O que foi validado
-
-- **Quadro:** arraste com mouse no desktop; avanço por seta via teclado; mudança persistida e registrada no histórico. Arraste por toque não foi validado.
-- **CSV:** importação de linhas válidas com rejeição de inválidas e duplicadas em Development. Não há sincronização automática com o Google Sheets.
-- **Acompanhamento:** a mudança de etapa gera histórico; a tarefa se mantém aberta enquanto o retorno ainda é devido.
-- **Acesso:** lista, quadro e painel foram conferidos com duas contas de teste. O link direto de um lead de outra conta não mostrou os dados, mas exibiu um formulário vazio; a gravação nesse cenário não foi validada.
-
-A entrega também inclui o relatório ilustrado e o pitch com captura do app em funcionamento. O vídeo-guia tem a narração escrita na faixa inferior, sincronizada com a versão limpa.
-
-**Paulo Ricardo Takara Stefens**
-UniFECAF · Desenvolvimento de Aplicações Web Low Code
+**Paulo Ricardo Takara Stefens**  
+UniFECAF · Inteligência Artificial e Automação
